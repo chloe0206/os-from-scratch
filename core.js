@@ -1,5 +1,5 @@
 window.OS={L:[],LAB:{},h:{},
-UNITS:[['basics','OS basics'],['proc','Processes and threads'],['cpu','CPU scheduling'],['sync','Synchronization'],['dead','Deadlocks'],['mem','Memory'],['sto','Storage'],['fs','File systems'],['prot','Protection, security and virtualization']],
+UNITS:[['basics','OS basics'],['proc','Processes and threads'],['cpu','CPU scheduling'],['sync','Synchronization'],['dead','Deadlocks'],['mem','Memory'],['sto','Storage'],['fs','File systems'],['prot','Protection, security and virtualization'],['hw','Homework and labs']],
 add(ls){this.L.push(...ls)}};
 {
 const h=OS.h;

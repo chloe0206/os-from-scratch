@@ -32,11 +32,14 @@ function review(){
   $('[data-n]').onchange=e=>{rv.n=+e.target.value;review()};$('[data-new]').onclick=review;$('[data-new2]').onclick=()=>{review();scrollTo(0,0)};
   nav('review');document.title='Final review · OS from Scratch';
 }
+const hwl=l=>{const from=L.filter(x=>x.rel&&x.rel.includes(l.id)),to=(l.rel||[]).map(id=>L.find(x=>x.id==id)).filter(Boolean);
+  if(from.length)return`<div class="hwlink"><b>From your homework and labs:</b> ${from.map(x=>`<a href="#${x.id}">${x.t}</a>`).join(' · ')}</div>`;
+  if(to.length)return`<div class="hwlink"><b>Review the lessons first:</b> ${to.map(x=>`<a href="#${x.id}">${x.t}</a>`).join(' · ')}</div>`;return''};
 function show(){
   const id=location.hash.slice(1);if(id=='review'){review();scrollTo(0,0);return}
   const i=Math.max(0,L.findIndex(l=>l.id==id)),l=L[i],ans=l.checks.map(()=>null);
   $('#main').innerHTML=`<div class="crumb">${UN[l.u]} · Lesson ${i+1} of ${L.length}</div><h2 class="t">${l.t}</h2><p class="lede">${l.lede}</p>
-  <h3 class="s">The idea</h3><div class="idea">${l.idea}</div>
+  ${hwl(l)}<h3 class="s">The idea</h3><div class="idea">${l.idea}</div>
   ${l.lab?'<section class="lab lab-in" id="lab"></section>':''}
   <h3 class="s">Key terms</h3><dl class="terms">${l.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('')}</dl>
   <h3 class="s">On the exam</h3><div class="exam"><ul>${l.exam.map(e=>`<li>${e}</li>`).join('')}</ul></div>

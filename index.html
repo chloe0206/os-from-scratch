@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OS from Scratch</title>
-<meta name="claude:search" content="An interactive operating systems course for catching up before a final exam: about thirty short lessons in nine units, from OS basics, processes, threads and CPU scheduling to synchronization, deadlocks, memory, storage, file systems, protection and virtualization. Each lesson explains the idea in plain language, has a hands-on simulator (Gantt charts, semaphores, the Banker's algorithm, page replacement, disk scheduling, RAID, inodes), exam tips and check questions, plus a final review quiz. Styled like an engineering datasheet in cobalt and white.">
+<meta name="claude:search" content="An interactive operating systems course for catching up before a final exam: about forty short lessons in ten units, including worked homework and lab problems, from OS basics, processes, threads and CPU scheduling to synchronization, deadlocks, memory, storage, file systems, protection and virtualization. Each lesson explains the idea in plain language, has a hands-on simulator (Gantt charts, semaphores, the Banker's algorithm, page replacement, disk scheduling, RAID, inodes), exam tips and check questions, plus a final review quiz. Styled like an engineering datasheet in cobalt and white.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -124,6 +124,12 @@ pre.code .cl{background:var(--soft);font-weight:700}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
 .slot{border:1.5px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--mut);background:var(--bg)}
 .slot.on{border-style:solid;border-color:var(--co2);background:var(--soft);color:var(--ink);font-weight:600}
+.wk{border:1.5px solid var(--line);border-radius:10px;margin:10px 0;background:var(--bg)}
+.wk summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style-position:outside;margin-left:18px;min-height:44px}
+.wk[open] summary{border-bottom:1px solid var(--line)}
+.wk>div{padding:4px 16px 8px}
+.flag{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg));padding:10px 14px;border-radius:0 8px 8px 0}
+.hwlink{background:var(--zone);border-radius:8px;padding:10px 14px;margin:0 0 8px;font-size:15px}
 @media(max-width:600px){.sortrow{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -144,6 +150,7 @@ pre.code .cl{background:var(--soft);font-weight:700}
 <script src="units/deadlock.js"></script>
 <script src="units/msf.js"></script>
 <script src="units/protection.js"></script>
+<script src="units/hw.js"></script>
 <script src="shell.js"></script>
 </body>
 </html>
